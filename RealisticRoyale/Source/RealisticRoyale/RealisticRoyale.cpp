@@ -1,5 +1,17 @@
-// Copyright 2024 RealisticRoyale. All Rights Reserved.
+// Copyright Epic Games, Inc. All Rights Reserved.
 
 #include "RealisticRoyale.h"
+#include "Modules/ModuleManager.h"
 
-IMPLEMENT_PRIMARY_GAME_MODULE( FDefaultGameModuleImpl, RealisticRoyale, "RealisticRoyale" );
+void FRealisticRoyaleModule::StartupModule()
+{
+	// This code will execute after your module is loaded into memory; the exact timing is specified by the .uplugin file per-module
+}
+
+void FRealisticRoyaleModule::ShutdownModule()
+{
+	// This function may be called during shutdown to clean up your module.  For modules that support dynamic reloading,
+	// we call this function before unloading the module.
+}
+
+IMPLEMENT_MODULE(FRealisticRoyaleModule, RealisticRoyale)

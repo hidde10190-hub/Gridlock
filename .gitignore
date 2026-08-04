@@ -1,17 +1,97 @@
 ```
-# Build artifacts
-Binaries/
-Build/
-Saved/
+#Compiled and build artifacts
+*.pyc
+__pycache__/
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.a
+*.out
+dist/
+build/
+target/
 
-# Configuration files that might contain local settings
-*.ini.meta
+#Dependencies
+.venv/
+venv/
+node_modules/
+.mypy_cache/
+.pytest_cache/
+.gradle/
 
-# Logs
+#Logs and temp files
 *.log
-Saved/Logs/
+*.tmp
+*.swp
+*.swo
 
-# Packaged games
-WindowsNoEditor/
-LinuxNoEditor/
+#Environment
+.env
+.env.local
+.env.*
+
+#Editors
+.vscode/
+.idea/
+
+#System files
+.DS_Store
+Thumbs.db
+
+#Coverage
+coverage/
+htmlcov/
+.coverage
+
+#Python specific
+*.pyc
+*.pyo
+*.pyd
+*.py~
+*.pyc.swp
+
+#Build system
+*.egg-info/
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+#Virtual environments
+venv/
+env/
+ENV/
+.venv/
+.env.bak/
+venv.bak/
+
+#Distribution / packaging
+.Python
+env/
+venv/
+ENV/
+.venv/
+.ENV/
+bin/
+lib/
+lib64/
+pyvenv.cfg
+pip-selfcheck.json
+
+#IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+#OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
 ```

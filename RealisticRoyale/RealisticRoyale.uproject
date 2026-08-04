@@ -2,12 +2,11 @@
 	"FileVersion": 3,
 	"EngineAssociation": "5.8",
 	"Category": "",
-	"Description": "Ultra-realistic Battle Royale prototype with original weapons and map - Optimized for UE 5.8",
-	"Modules": [
+	"Description": "Ultra-Realistic Battle Royale Prototype",
+	"Plugins": [
 		{
-			"Name": "RealisticRoyale",
-			"Type": "Runtime",
-			"LoadingPhase": "Default"
+			"Name": "EnhancedInput",
+			"Enabled": true
 		}
 	]
 }

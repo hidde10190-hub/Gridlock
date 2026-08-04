@@ -1,16 +1,19 @@
-// Copyright 2024 RealisticRoyale. All Rights Reserved.
+// Copyright Epic Games, Inc. All Rights Reserved.
 
 #pragma once
 
 #include "CoreMinimal.h"
+#include "GameFramework/Character.h"
+#include "InputActionValue.h"
 #include "RealisticRoyaleCharacter.generated.h"
 
-/**
- * Main character class for the Battle Royale game.
- * Handles movement, building mode, and weapon handling.
- */
-UCLASS()
-class REALISTicroyale_API ARealisticRoyaleCharacter : public ACharacter
+class UInputMappingContext;
+class UInputAction;
+class UCameraComponent;
+class USpringArmComponent;
+
+UCLASS(config=Game)
+class ARealisticRoyaleCharacter : public ACharacter
 {
 	GENERATED_BODY()
 
@@ -21,52 +24,66 @@ protected:
 	virtual void BeginPlay() override;
 
 public:	
-	// Movement
-	UFUNCTION(BlueprintCallable, Category = "Movement")
-	void Sprint(bool bWantsToSprint);
+	virtual void Tick(float DeltaTime) override;
+	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
-	UFUNCTION(BlueprintCallable, Category = "Movement")
-	void CrouchToggle();
-
-	// Building System
-	UFUNCTION(BlueprintCallable, Category = "Building")
+	// Movement Actions
+	void Move(const FInputActionValue& Value);
+	void Look(const FInputActionValue& Value);
+	void Sprint();
+	void StopSprinting();
+	void ToggleCrouch();
+	
+	// Building Actions
 	void ToggleBuildMode();
-
-	UFUNCTION(BlueprintCallable, Category = "Building")
+	void RotateBuilding();
 	void PlaceBuilding();
 
-	UFUNCTION(BlueprintCallable, Category = "Building")
-	void RotateBuildingPreview();
-
-	// Weapon System
-	UFUNCTION(BlueprintCallable, Category = "Weapon")
-	void FireWeapon();
-
-	UFUNCTION(BlueprintCallable, Category = "Weapon")
-	void ReloadWeapon();
-
-	UFUNCTION(BlueprintCallable, Category = "Weapon")
-	void SwitchWeapon(int32 SlotIndex);
-
-	// Camera & Aim
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
-	class USpringArmComponent* CameraBoom;
-
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
-	class UCameraComponent* FollowCamera;
+	// Weapon Actions
+	void Fire();
+	void Reload();
 
 	// State Variables
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "State")
-	bool bIsInBuildMode;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	UInputMappingContext* MappingContext;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "State")
-	bool bIsSprinting;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	UInputAction* MoveAction;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "State")
-	float BuildRotationStep;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	UInputAction* LookAction;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	UInputAction* JumpAction;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	UInputAction* SprintAction;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	UInputAction* CrouchAction;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	UInputAction* BuildModeAction;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	UInputAction* RotateBuildAction;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	UInputAction* FireAction;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
+	UInputAction* ReloadAction;
 
 private:
-	// Internal Helpers
-	void UpdateCharacterSpeed();
-	void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+	bool bIsSprinting;
+	bool bIsInBuildMode;
+	float BaseWalkSpeed;
+	float SprintSpeed;
+	
+	// Components
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera", meta = (AllowPrivateAccess = "true"))
+	USpringArmComponent* CameraBoom;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera", meta = (AllowPrivateAccess = "true"))
+	UCameraComponent* FollowCamera;
 };

@@ -1,8 +1,8 @@
 {
 	"FileVersion": 3,
-	"EngineAssociation": "5.4",
+	"EngineAssociation": "5.8",
 	"Category": "",
-	"Description": "Ultra-realistic Battle Royale prototype with original weapons and map",
+	"Description": "Ultra-realistic Battle Royale prototype with original weapons and map - Optimized for UE 5.8",
 	"Modules": [
 		{
 			"Name": "RealisticRoyale",

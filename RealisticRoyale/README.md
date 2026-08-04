@@ -33,7 +33,7 @@ RealisticRoyale/
 
 ## Prerequisites
 
-1. **Unreal Engine 5.3+** (Download via Epic Games Launcher)
+1. **Unreal Engine 5.8+** (Download via Epic Games Launcher)
 2. **Visual Studio 2022** with "Game Development with C++" workload
 3. **16GB RAM minimum** (32GB recommended for ultra-realistic assets)
 4. **DirectX 12 compatible GPU**
@@ -43,7 +43,7 @@ RealisticRoyale/
 
 ### Step 1: Create UE5 Project
 1. Open Epic Games Launcher
-2. Launch Unreal Engine 5.3 or newer
+2. Launch Unreal Engine 5.8 or newer
 3. Click "Games" > "Third Person" template
 4. Select "C++" project type (NOT Blueprint)
 5. Name it "RealisticRoyale"
@@ -56,17 +56,18 @@ RealisticRoyale/
 2. Navigate to your project folder: `YourProjects/RealisticRoyale/`
 3. Copy all files from this repository's `Source/RealisticRoyale/` folder into your project's `Source/RealisticRoyale/` folder
 4. Replace the contents of `Config/DefaultEngine.ini` and `Config/DefaultGame.ini` with the versions from this repo
+5. **Important for UE 5.8**: Ensure Enhanced Input plugin is enabled in Plugins menu
 
 ### Step 3: Generate Visual Studio Solution
 1. Right-click on `RealisticRoyale.uproject` in your project folder
 2. Select "Generate Visual Studio project files"
-3. Wait for the process to complete
+3. Wait for the process to complete (UE 5.8 may take slightly longer)
 
 ### Step 4: Compile in Visual Studio
 1. Open `RealisticRoyale.sln` in Visual Studio 2022
 2. Set build configuration to "Development Editor" and "Win64"
 3. Build > Build Solution (Ctrl+Shift+B)
-4. Wait for compilation (may take 5-15 minutes on first build)
+4. Wait for compilation (may take 5-15 minutes on first build with UE 5.8)
 
 ### Step 5: Configure Input (In Editor)
 1. Launch the project by opening `RealisticRoyale.uproject`
@@ -123,15 +124,17 @@ For an original, ultra-realistic map:
    - Mix verticality (tall buildings, caves, bridges)
    - Ensure loot distribution balance
 
-## Performance Optimization for 16GB RAM
+## Performance Optimization for 16GB RAM (UE 5.8)
 
-The project is configured for high fidelity, but if you experience issues:
+The project is configured for high fidelity with UE 5.8 optimizations, but if you experience issues:
 
-1. Reduce `r.ScreenPercentage` to 75 in `DefaultEngine.ini`
-2. Lower `r.TexturePoolSize` to 8000
-3. Disable Motion Blur temporarily
-4. Use LODs (Level of Detail) for complex meshes
-5. Stream levels instead of loading entire map at once
+1. The `DefaultEngine.ini` already includes UE 5.8-specific memory management settings
+2. Reduce `r.ScreenPercentage` to 75 in `DefaultEngine.ini` if needed
+3. Lower `r.TexturePoolSize` to 8000 for extreme cases
+4. Disable Motion Blur temporarily during development
+5. Use LODs (Level of Detail) for complex meshes
+6. Stream levels instead of loading entire map at once
+7. **UE 5.8 Tip**: Use the new "Memory Insights" tool in Unreal Insights to monitor RAM usage
 
 ## Next Steps for Development
 

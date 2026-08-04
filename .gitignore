@@ -1,23 +1,17 @@
 ```
-# Unreal Engine
-Saved/
+# Build artifacts
 Binaries/
-Intermediate/
-*. uproject
-.vs/
-*.VC.db
-*.opensdf
-*.sdf
-*.sln
-*.vcxproj*
-*.user
-*.userosscache
-*.suo
-ipch/
-Debug/
-Release/
-x64/
-*.VC.VC.opendb
-*.VC.VC.opendb-shm
-*.VC.VC.opendb-wal
+Build/
+Saved/
+
+# Configuration files that might contain local settings
+*.ini.meta
+
+# Logs
+*.log
+Saved/Logs/
+
+# Packaged games
+WindowsNoEditor/
+LinuxNoEditor/
 ```

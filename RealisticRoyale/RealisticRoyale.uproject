@@ -1,0 +1,13 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.4",
+	"Category": "",
+	"Description": "Ultra-realistic Battle Royale prototype with original weapons and map",
+	"Modules": [
+		{
+			"Name": "RealisticRoyale",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}

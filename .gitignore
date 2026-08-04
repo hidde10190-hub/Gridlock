@@ -1,37 +1,23 @@
 ```
-# Build artifacts
-Binaries/
-Build/
+# Unreal Engine
 Saved/
+Binaries/
 Intermediate/
-DerivedDataCache/
-*.uproject.bak
-*.uplugin.bak
-*.uasset.bak
-*.umap.bak
-*.log
-*.tmp
-
-# Dependencies
-node_modules/
-vendor/
-
-# Environment
-.env
-.env.local
-*.env.*
-
-# Editor/IDE
-.vscode/
-.idea/
-*.sln.DotSettings
+*. uproject
+.vs/
+*.VC.db
+*.opensdf
+*.sdf
+*.sln
+*.vcxproj*
 *.user
 *.userosscache
 *.suo
-*.csproj.user
-*.vcxproj.user
-
-# OS
-.DS_Store
-Thumbs.db
+ipch/
+Debug/
+Release/
+x64/
+*.VC.VC.opendb
+*.VC.VC.opendb-shm
+*.VC.VC.opendb-wal
 ```

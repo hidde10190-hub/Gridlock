@@ -1,102 +1,37 @@
 ```
-# Compiled and build artifacts
-*.pyc
-__pycache__/
-*.o
-*.obj
-*.exe
-*.dll
-*.so
-*.a
-*.out
-*.dylib
-*.class
+# Build artifacts
+Binaries/
+Build/
+Saved/
+Intermediate/
+DerivedDataCache/
+*.uproject.bak
+*.uplugin.bak
+*.uasset.bak
+*.umap.bak
+*.log
+*.tmp
 
 # Dependencies
 node_modules/
-venv/
-.venv/
+vendor/
+
+# Environment
 .env
 .env.local
-.env.*
+*.env.*
 
-# Build directories (Unreal Engine specific)
-Binaries/
-Build/
-Intermediate/
-Saved/
-
-# Logs and temp files
-*.log
-*.tmp
-*.swp
-*.swo
-
-# Editors
+# Editor/IDE
 .vscode/
 .idea/
+*.sln.DotSettings
+*.user
+*.userosscache
+*.suo
+*.csproj.user
+*.vcxproj.user
 
-# OS generated files
+# OS
 .DS_Store
 Thumbs.db
-
-# Coverage reports
-coverage/
-htmlcov/
-.coverage
-
-# Python specific
-*.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# C++ specific
-*.o
-*.obj
-*.a
-*.lib
-*.so
-*.dll
-*.dylib
-*.exe
-
-# Compressed files
-*.zip
-*.gz
-*.tar
-*.tgz
-*.bz2
-*.xz
-*.7z
-*.rar
-*.zst
-*.lz4
-*.lzh
-*.cab
-*.arj
-*.rpm
-*.deb
-*.Z
-*.lz
-*.lzo
-*.tar.gz
-*.tar.bz2
-*.tar.xz
-*.tar.zst
 ```

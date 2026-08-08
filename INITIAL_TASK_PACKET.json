@@ -1,0 +1,541 @@
+# Veyra: Shattered Skies - Initial Task Packet (JSON)
+
+```json
+{
+  "project_name": "Veyra: Shattered Skies",
+  "engine_version": "Unreal Engine 5.8",
+  "assumptions": [
+    "Human team has access to Unreal Engine 5.8 with appropriate licensing",
+    "Human team will provide final legal/compliance approval before any public release",
+    "Human art team will review and approve all AI-generated visual concepts",
+    "Human design lead will validate gameplay feel and balance decisions",
+    "Target development timeline allows for iterative prototyping",
+    "Dedicated server infrastructure will be provisioned by human DevOps team",
+    "Platform publishing (Steam, Epic, consoles) will be handled by human publishing team"
+  ],
+  "missing_info": [
+    "Confirmed UE 5.8 feature set and any API changes from 5.7",
+    "Human team size and availability for each discipline",
+    "Budget constraints for asset creation (licensed vs AI-generated vs human-made)",
+    "Target regions for initial launch",
+    "Backend service provider preference (PlayFab, AWS GameLift, custom, etc.)",
+    "Monetization partner or platform requirements",
+    "Specific console targets (PS5, Xbox Series X/S, Switch successor)",
+    "Mobile platform priority and timeline",
+    "Existing studio IP guidelines or brand standards",
+    "Third-party middleware licenses already available to the team"
+  ],
+  "legal_risks": [
+    {
+      "risk_id": "LR-001",
+      "category": "Trademark",
+      "description": "Battle royale genre terms may have overlapping trademark claims",
+      "mitigation": "Conduct comprehensive trademark search for all mode names, weapon names, and key game terms before finalizing",
+      "severity": "HIGH",
+      "owner_agent": "Legal_IP_Compliance_Agent"
+    },
+    {
+      "risk_id": "LR-002",
+      "category": "Copyright",
+      "description": "AI-generated assets may inadvertently resemble protected Fortnite content",
+      "mitigation": "Implement multi-stage originality review; maintain asset provenance manifest; require human art director approval",
+      "severity": "HIGH",
+      "owner_agent": "Legal_IP_Compliance_Agent"
+    },
+    {
+      "risk_id": "LR-003",
+      "category": "Asset Licensing",
+      "description": "AI-generated content commercial use rights vary by tool and jurisdiction",
+      "mitigation": "Document all AI tools used, prompts, generation dates, and license terms; prefer tools with explicit commercial rights",
+      "severity": "MEDIUM",
+      "owner_agent": "Legal_IP_Compliance_Agent"
+    },
+    {
+      "risk_id": "LR-004",
+      "category": "UGC Liability",
+      "description": "Creative mode user-generated content may infringe third-party rights",
+      "mitigation": "Implement robust moderation pipeline, reporting tools, naming filters, and DMCA takedown workflow",
+      "severity": "HIGH",
+      "owner_agent": "Community_Safety_Agent"
+    },
+    {
+      "risk_id": "LR-005",
+      "category": "Platform Compliance",
+      "description": "Console certification requirements may conflict with rapid iteration or bot transparency rules",
+      "mitigation": "Early engagement with platform holders; document all certification requirements in Phase 2",
+      "severity": "MEDIUM",
+      "owner_agent": "DevOps_Agent"
+    }
+  ],
+  "technical_risks": [
+    {
+      "risk_id": "TR-001",
+      "category": "Engine Version",
+      "description": "UE 5.8 is newly released; some features may be unstable or undocumented",
+      "mitigation": "Use LTS features where possible; maintain fallback to stable 5.7 APIs if needed; test early and often",
+      "severity": "MEDIUM",
+      "owner_agent": "Networking_Agent"
+    },
+    {
+      "risk_id": "TR-002",
+      "category": "Networking",
+      "description": "60-player matches with building replication may strain network bandwidth",
+      "mitigation": "Implement replication graph or equivalent; prioritize critical gameplay data; optimize build piece networking",
+      "severity": "HIGH",
+      "owner_agent": "Networking_Agent"
+    },
+    {
+      "risk_id": "TR-003",
+      "category": "AI Performance",
+      "description": "59 bots with complex behavior trees may impact server performance",
+      "mitigation": "Implement LOD for AI (simplify distant bot logic); use behavior tree blackboards efficiently; profile early",
+      "severity": "MEDIUM",
+      "owner_agent": "AI_Bot_Agent"
+    },
+    {
+      "risk_id": "TR-004",
+      "category": "Building System",
+      "description": "Fast grid-based building with server validation requires precise lag compensation",
+      "mitigation": "Implement client prediction with server reconciliation; define clear authority rules; test under various latency conditions",
+      "severity": "HIGH",
+      "owner_agent": "Building_Systems_Agent"
+    },
+    {
+      "risk_id": "TR-005",
+      "category": "Map Streaming",
+      "description": "Large map with 60 players may cause streaming issues on lower-end hardware",
+      "mitigation": "Use World Partition effectively; implement HLODs; test on target hardware profiles early",
+      "severity": "MEDIUM",
+      "owner_agent": "Level_Design_Agent"
+    },
+    {
+      "risk_id": "TR-006",
+      "category": "Matchmaking Backend",
+      "description": "Queue timer logic and bot injection requires reliable backend infrastructure",
+      "mitigation": "Design service abstraction layer; implement local/LAN fallback for prototyping; plan for production backend early",
+      "severity": "HIGH",
+      "owner_agent": "Matchmaking_Agent"
+    }
+  ],
+  "first_milestones": [
+    {
+      "milestone_id": "M0",
+      "name": "Phase 0 - Initialization",
+      "target_week": 1,
+      "deliverables": [
+        "Repository structure created",
+        "UE 5.8 project initialized",
+        "Legal checklist documented",
+        "Asset provenance template created",
+        "Task board established",
+        "This charter approved by human leads"
+      ]
+    },
+    {
+      "milestone_id": "M1",
+      "name": "Phase 1 - Concept Lock",
+      "target_week": 2,
+      "deliverables": [
+        "Game pillars finalized and signed off",
+        "Map concept art and layout approved",
+        "Weapon list and archetypes locked",
+        "Game modes and rules documented",
+        "Building system pillars defined",
+        "Matchmaking rules specification complete",
+        "Legal risk assessment completed for all named elements"
+      ]
+    },
+    {
+      "milestone_id": "M2",
+      "name": "Phase 2 - Pre-Production",
+      "target_week": 4,
+      "deliverables": [
+        "Game Design Document (GDD) v1.0",
+        "Technical Design Document (TDD) v1.0",
+        "Art bible with style guides",
+        "UI/UX flow diagrams",
+        "Bot behavior design document",
+        "Level blockout plan for all POIs",
+        "Backend architecture specification",
+        "Data schemas for player, inventory, matchmaking"
+      ]
+    },
+    {
+      "milestone_id": "M3",
+      "name": "Phase 3 - Prototype",
+      "target_week": 8,
+      "deliverables": [
+        "Playable third-person character controller",
+        "Basic shooting mechanics functional",
+        "Simple looting system working",
+        "Basic building placement (wall, floor, ramp)",
+        "One POI fully blocked out and playable",
+        "10 bots with basic combat and movement",
+        "Safe zone shrinking mechanic implemented",
+        "Local queue simulation with basic bot fill"
+      ]
+    },
+    {
+      "milestone_id": "M4",
+      "name": "Phase 4 - Vertical Slice",
+      "target_week": 14,
+      "deliverables": [
+        "One complete match mode (Shatter Royale Unranked)",
+        "Reduced-scale full map or large map slice with 4-5 POIs",
+        "Full building loop with editing functional",
+        "5 weapons fully implemented and balanced",
+        "Bot behavior with loot, combat, rotation, and basic building",
+        "Ranked/unranked queue logic with exact 120s/300s timers",
+        "Lobby fill system working end-to-end",
+        "Functional HUD and core menus",
+        "Internal playtest conducted and feedback incorporated"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "TSK-001",
+      "owner_agent": "Orchestrator_Agent",
+      "human_approval_needed": true,
+      "title": "Initialize Project Repository Structure",
+      "description": "Create organized repository structure for UE 5.8 project including folders for Source, Content, Documentation, Assets, BuildScripts, and Tests. Establish branching strategy and commit conventions.",
+      "acceptance_criteria": [
+        "Repository created with standard UE project structure",
+        ".gitignore configured for Unreal Engine projects",
+        "README.md with setup instructions",
+        "Branching strategy documented (main, develop, feature/*)",
+        "Folder structure includes: /Source, /Content, /Docs, /Assets_Source, /BuildScripts, /Tests"
+      ],
+      "dependencies": [],
+      "priority": "P0"
+    },
+    {
+      "id": "TSK-002",
+      "owner_agent": "DevOps_Agent",
+      "human_approval_needed": true,
+      "title": "Create UE 5.8 Project Foundation",
+      "description": "Initialize Unreal Engine 5.8 project with correct settings for third-person battle royale. Configure project name, default maps, engine version lock, and base game framework classes.",
+      "acceptance_criteria": [
+        "UE 5.8 project created with name 'VeyraShatteredSkies'",
+        "Project settings configured for third-person template",
+        "Engine version locked to 5.8 in project config",
+        "Base GameMode, GameState, PlayerController, and Character classes created",
+        "Default map and startup map configured",
+        "World Partition enabled for large map support"
+      ],
+      "dependencies": ["TSK-001"],
+      "priority": "P0"
+    },
+    {
+      "id": "TSK-003",
+      "owner_agent": "Legal_IP_Compliance_Agent",
+      "human_approval_needed": true,
+      "title": "Create Legal Compliance Checklist and Asset Provenance Template",
+      "description": "Generate comprehensive legal compliance checklist covering trademarks, copyrights, asset licensing, UGC moderation, and platform requirements. Create asset provenance tracking spreadsheet template.",
+      "acceptance_criteria": [
+        "Legal checklist document created with all categories from master prompt",
+        "Asset provenance template includes: asset name, type, source, creator, license, commercial_rights, human_edited, notes",
+        "Trademark search guidance documented for major terms",
+        "DMCA takedown workflow drafted",
+        "Document reviewed and approved by human legal lead"
+      ],
+      "dependencies": [],
+      "priority": "P0"
+    },
+    {
+      "id": "TSK-004",
+      "owner_agent": "Game_Director_Agent",
+      "human_approval_needed": true,
+      "title": "Finalize Game Design Pillars Document",
+      "description": "Create detailed game design pillars document expanding on the charter. Include core loop diagram, player fantasy, competitive philosophy, and accessibility commitments.",
+      "acceptance_criteria": [
+        "Core loop documented with visual diagram",
+        "Player fantasy statement written and approved",
+        "Competitive design philosophy outlined (skill expression, fairness)",
+        "Accessibility commitments listed",
+        "Design red lines documented (what we will NOT do)",
+        "Human game director sign-off obtained"
+      ],
+      "dependencies": [],
+      "priority": "P0"
+    },
+    {
+      "id": "TSK-005",
+      "owner_agent": "Worldbuilding_Agent",
+      "human_approval_needed": true,
+      "title": "Create Veyra World Bible v0.1",
+      "description": "Develop foundational lore document for Veyra setting including history of the Meridian Spire, the Sundering event, major factions, and tone guidelines. Ensure all names are original and legally safe.",
+      "acceptance_criteria": [
+        "Origin story of Veyra and the Meridian Spire written (500-1000 words)",
+        "The Sundering event described with cause and effect",
+        "At least 3 original factions outlined with aesthetics and motivations",
+        "Tone and theme guidelines documented",
+        "All proper nouns checked against trademark databases",
+        "No references to Fortnite or other protected IPs",
+        "Human creative lead approval obtained"
+      ],
+      "dependencies": [],
+      "priority": "P1"
+    },
+    {
+      "id": "TSK-006",
+      "owner_agent": "Level_Design_Agent",
+      "human_approval_needed": true,
+      "title": "Create Map Layout Blueprint for The Sundered Meridian",
+      "description": "Design top-down map layout showing biome boundaries, all 12 POIs, central landmark, major roads, water features, and elevation changes. Include rotation paths and mobility routes.",
+      "acceptance_criteria": [
+        "Top-down map image/diagram created showing full island",
+        "All 12 POIs placed with unique positions and spacing",
+        "Meridian Core central landmark prominently featured",
+        "8 biome boundaries clearly marked",
+        "Major rotation routes indicated (natural and built)",
+        "Water bodies and hazards mapped",
+        "Elevation zones shown (low, mid, high ground areas)",
+        "No POI layout closely resembles known Fortnite locations",
+        "Human level design lead approval obtained"
+      ],
+      "dependencies": ["TSK-005"],
+      "priority": "P1"
+    },
+    {
+      "id": "TSK-007",
+      "owner_agent": "Building_Systems_Agent",
+      "human_approval_needed": true,
+      "title": "Design Building System Technical Specification",
+      "description": "Create technical design document for the building system including data structures, replication strategy, grid snapping algorithm, edit system, and server validation rules.",
+      "acceptance_criteria": [
+        "Build piece data structure defined (type, material, health, location, rotation, owner)",
+        "Grid snapping algorithm specified with cell size",
+        "Ghost preview system design documented",
+        "Edit system state machine defined",
+        "Server validation rules listed",
+        "Replication strategy for build pieces outlined",
+        "Material cost table created (Lumenwood, Stoneweave, Starsteel)",
+        "Human engineering lead review completed"
+      ],
+      "dependencies": [],
+      "priority": "P1"
+    },
+    {
+      "id": "TSK-008",
+      "owner_agent": "Combat_Weapons_Agent",
+      "human_approval_needed": true,
+      "title": "Create Weapon System Design Document",
+      "description": "Design complete weapon system including all 13 weapons with stats, firing behaviors, rarity scaling, ammo types, and balance philosophy. Include TTK targets per weapon archetype.",
+      "acceptance_criteria": [
+        "All 13 weapons documented with name, role, and description",
+        "Stat template created (damage, fire_rate, range, accuracy, reload_time)",
+        "Rarity scaling rules defined (5 tiers)",
+        "Ammo/energy system designed (Cells, Shards, Cores)",
+        "TTK targets specified per weapon archetype",
+        "Recoil and spread patterns outlined",
+        "No weapon names or designs closely match Fortnite weapons",
+        "Human combat designer approval obtained"
+      ],
+      "dependencies": [],
+      "priority": "P1"
+    },
+    {
+      "id": "TSK-009",
+      "owner_agent": "AI_Bot_Agent",
+      "human_approval_needed": true,
+      "title": "Design Bot Behavior Architecture",
+      "description": "Create bot behavior design including behavior tree structure, blackboard keys, perception configuration, and skill profile definitions for all 5 bot tiers.",
+      "acceptance_criteria": [
+        "Behavior tree hierarchy documented",
+        "Blackboard keys listed (target, location, threat, loot_priority, etc.)",
+        "Perception configuration defined (sight, hearing ranges)",
+        "5 skill profiles detailed (Rookie, Trooper, Veteran, Elite, Ranked Adaptive)",
+        "Combat decision logic outlined",
+        "Looting priority system designed",
+        "Zone rotation behavior specified",
+        "Basic building reaction behavior outlined",
+        "Reaction delay and aim error parameters defined per tier",
+        "Human AI lead review completed"
+      ],
+      "dependencies": [],
+      "priority": "P1"
+    },
+    {
+      "id": "TSK-010",
+      "owner_agent": "Matchmaking_Agent",
+      "human_approval_needed": true,
+      "title": "Design Matchmaking Service Specification",
+      "description": "Create detailed matchmaking system design including queue management, lobby service, bot injection logic with exact timers, and party handling. Include sequence diagrams for all acceptance test scenarios.",
+      "acceptance_criteria": [
+        "Queue service data model defined (player, party, queueStartTime, mode, region)",
+        "Lobby service data model defined (lobbyId, players[], bots[], state)",
+        "Bot fill algorithm pseudocode written for both 120s and 300s rules",
+        "Sequence diagrams created for all 5 acceptance test scenarios",
+        "Party join/leave handling specified",
+        "Region selection logic outlined",
+        "Latency estimation method defined",
+        "Reconnect support strategy documented",
+        "Analytics events listed (queue_start, match_found, bot_filled, etc.)",
+        "Human backend engineer review completed"
+      ],
+      "dependencies": [],
+      "priority": "P0"
+    },
+    {
+      "id": "TSK-011",
+      "owner_agent": "UI_UX_Agent",
+      "human_approval_needed": true,
+      "title": "Create UI/UX Flow Diagrams",
+      "description": "Design user interface flows for main menu, queue screen, lobby, HUD, build mode UI, inventory, and results screen. Ensure original iconography and accessibility considerations.",
+      "acceptance_criteria": [
+        "Main menu flow diagram created",
+        "Queue screen mockup with timer visibility options",
+        "Lobby screen design showing player/bot distinction",
+        "HUD layout designed (health, shield, resources, ammo, minimap)",
+        "Build mode UI wireframe created",
+        "Inventory screen design completed",
+        "Results screen layout designed",
+        "Colorblind mode options included",
+        "All UI elements use original iconography (no Fortnite copies)",
+        "Human UX designer approval obtained"
+      ],
+      "dependencies": [],
+      "priority": "P1"
+    },
+    {
+      "id": "TSK-012",
+      "owner_agent": "Art_Direction_Agent",
+      "human_approval_needed": true,
+      "title": "Create Art Bible v0.1",
+      "description": "Develop art direction document covering visual style, color palette, biome aesthetics, character silhouettes, weapon design language, and VFX style. Include mood boards and originality guidelines.",
+      "acceptance_criteria": [
+        "Visual style statement written (stylized, vibrant, readable)",
+        "Color palette defined for game overall and per biome",
+        "Character silhouette guidelines documented",
+        "Weapon design language specified (shapes, materials, energy effects)",
+        "VFX style guide created (readability, color coding)",
+        "Mood board references compiled (original sources only)",
+        "Originality checklist included (what to avoid)",
+        "Human art director sign-off obtained"
+      ],
+      "dependencies": ["TSK-005"],
+      "priority": "P1"
+    },
+    {
+      "id": "TSK-013",
+      "owner_agent": "Creative_UGC_Agent",
+      "human_approval_needed": true,
+      "title": "Design Creative Mode System Overview",
+      "description": "Create design document for Maker Realms creative mode including device types, save/load system, publishing pipeline, and moderation tools.",
+      "acceptance_criteria": [
+        "Device list defined (spawner, trigger, timer, score, team, weapon, bot, zone)",
+        "Runtime object placement system outlined",
+        "Save/load data structure designed",
+        "Publishing workflow documented (save, review, publish, browse)",
+        "Moderation tools specified (reporting, filtering, takedown)",
+        "Naming filter system designed",
+        "Storage backend options evaluated (local, server, cloud)",
+        "Human creative systems lead review completed"
+      ],
+      "dependencies": [],
+      "priority": "P2"
+    },
+    {
+      "id": "TSK-014",
+      "owner_agent": "Networking_Agent",
+      "human_approval_needed": true,
+      "title": "Design Network Architecture Document",
+      "description": "Create technical specification for networking including replication strategy, server authority model, lag compensation approach, and dedicated server configuration.",
+      "acceptance_criteria": [
+        "Replication graph or equivalent strategy defined",
+        "Server authority rules documented (what is server-authoritative)",
+        "Client prediction approach outlined for movement and building",
+        "Lag compensation strategy specified",
+        "Dedicated server configuration template created",
+        "Bandwidth budget estimated per player",
+        "Relevancy distance rules defined",
+        "Human network engineer review completed"
+      ],
+      "dependencies": [],
+      "priority": "P1"
+    },
+    {
+      "id": "TSK-015",
+      "owner_agent": "QA_Agent",
+      "human_approval_needed": true,
+      "title": "Create QA Test Plan Template",
+      "description": "Develop QA test plan framework including test case templates, acceptance criteria tracking, bug reporting process, and regression testing strategy.",
+      "acceptance_criteria": [
+        "Test case template created",
+        "Acceptance criteria checklist format defined",
+        "Bug report template created (severity, reproducibility, steps)",
+        "Regression testing strategy outlined",
+        "Automated test framework options evaluated",
+        "Performance profiling plan included",
+        "Human QA lead review completed"
+      ],
+      "dependencies": [],
+      "priority": "P2"
+    }
+  ]
+}
+```
+
+---
+
+## PART A: PROJECT SUMMARY
+
+**Veyra: Shattered Skies** is an original third-person battle royale game built in Unreal Engine 5.8, designed to capture the satisfying core loop of classic building-focused battle royale gameplay while establishing a completely original intellectual property. Set in the fantasy-scifi realm of Veyra—a shattered sky-island world formed after the collapse of the ancient Meridian Spire—the game features 60-player matches with fast-paced combat, grid-based building, harvesting, and a shrinking safe zone.
+
+The game launches with six core modes: Classic Build (ranked and unranked), No-Build variant, Team Respawn, small-zone Skirmish, Creative Map Maker, and Training Grounds. A key differentiator is our intelligent matchmaking system that fills lobbies with bots after defined wait times (120 seconds unranked, 300 seconds ranked) to ensure fast queue times while maintaining match quality.
+
+All content—weapons, map locations, characters, UI, audio, and branding—is being created from the ground up with original names, designs, and aesthetics. Legal compliance is baked into every stage of production with asset provenance tracking, trademark screening, and human review gates. The project targets PC first with console-ready architecture, Teen rating, and cosmetic-only monetization.
+
+---
+
+## PART B: RISK LIST
+
+### Copyright Risks
+| ID | Risk | Severity | Mitigation |
+|----|------|----------|------------|
+| **CR-01** | AI-generated assets inadvertently resembling Fortnite protected expression | HIGH | Multi-stage originality review; human art director approval required; asset provenance manifest maintained |
+| **CR-02** | Genre conventions too closely mirroring Fortnite's specific implementation | MEDIUM | Focus on genre fundamentals, not specific expressions; document design rationale for all mechanics |
+| **CR-03** | User-generated content in Creative mode infringing third-party rights | HIGH | Moderation pipeline, reporting tools, automated filters, DMCA workflow, terms of service |
+
+### Trademark Risks
+| ID | Risk | Severity | Mitigation |
+|----|------|----------|------------|
+| **TR-01** | Game mode names conflicting with existing trademarks | MEDIUM | Comprehensive trademark search before locking names; alternative names prepared |
+| **TR-02** | Weapon names or item names having prior registrations | MEDIUM | Search USPTO and international databases; create naming conventions that avoid common terms |
+| **TR-03** | "Battle Royale" genre terms having specific trademark holders | LOW | Use original mode names (Shatter Royale, Barefront, etc.); generic terms used descriptively only |
+
+### Platform Policy Risks
+| ID | Risk | Severity | Mitigation |
+|----|------|----------|------------|
+| **PP-01** | Console certification requirements conflicting with rapid live ops | MEDIUM | Early engagement with platform holders; certification checklist in Phase 2 |
+| **PP-02** | Bot transparency requirements varying by platform | MEDIUM | Implement configurable bot disclosure; backend flags always present; follow platform-specific guidelines |
+| **PP-03** | UGC moderation requirements for published community maps | HIGH | Human review pipeline for featured maps; automated scanning; robust reporting system |
+
+### Bot Fairness Risks
+| ID | Risk | Severity | Mitigation |
+|----|------|----------|------------|
+| **BF-01** | Ranked bots providing unfair advantage/disadvantage affecting LP | MEDIUM | Extensive playtesting; skill-tier calibration; human lead review before ranked deployment |
+| **BF-02** | Players exploiting bot-filled lobbies for easy wins | MEDIUM | Matchmaking adjustments; bot distribution logic; monitor analytics for abuse patterns |
+| **BF-03** | Bot behavior feeling too robotic or too perfect | LOW | Implement reaction delays, aim error, decision noise; behavioral variety within tiers |
+
+### UE 5.8 Technical Risks
+| ID | Risk | Severity | Mitigation |
+|----|------|----------|------------|
+| **UE-01** | New engine version instability or breaking changes | MEDIUM | Use mature feature subsets; maintain 5.7 fallback option; frequent testing |
+| **UE-02** | 60-player replication with building causing performance issues | HIGH | Early networking profiling; replication graph implementation; optimization sprints |
+| **UE-03** | World Partition streaming challenges with large map + 60 players | MEDIUM | HLOD strategy; LOD discipline; target hardware profiling from prototype phase |
+| **UE-04** | Enhanced Input or Common UI changes from documented behavior | LOW | Abstraction layers; consult latest Epic documentation; community knowledge sharing |
+
+---
+
+**AWAITING HUMAN LEAD APPROVAL BEFORE PROCEEDING WITH TASK EXECUTION**
+
+Please review this task packet and confirm:
+1. Project charter aligns with your vision
+2. Identified risks are acceptable or need additional mitigation
+3. First milestone timeline is realistic for your team
+4. Task priorities reflect your production needs
+5. Any assumptions need correction or missing info you can provide
+
+Once approved, the AI agent fleet will begin executing tasks in priority order.

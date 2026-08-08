@@ -1,0 +1,17 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.3",
+	"Category": "",
+	"Description": "Ultra-Realistic Battle Royale Game with Original Weapons and Map",
+	"ProjectSettings": {
+		"DefaultGameMode": "/Script/Aether.AetherGameMode",
+		"DefaultPawnClass": "/Script/Aether.AetherCharacter"
+	},
+	"Modules": [
+		{
+			"Name": "Aether",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}
